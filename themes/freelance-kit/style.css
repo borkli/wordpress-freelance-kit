@@ -1307,6 +1307,7 @@ h6 {
 }
 
 .fk-carousel {
+	--fk-carousel-banner-height: 520px;
 	background: #10282d;
 	color: #fff;
 	overflow: visible;
@@ -1316,14 +1317,15 @@ h6 {
 .fk-carousel__slides {
 	border-radius: inherit;
 	height: 100%;
-	min-height: inherit;
+	min-height: 0;
 	overflow: hidden;
 	position: relative;
 }
 
 .fk-carousel__slide {
 	display: grid;
-	min-height: inherit;
+	height: 100%;
+	min-height: 0;
 	position: relative;
 }
 
@@ -1332,6 +1334,7 @@ h6 {
 }
 
 .fk-carousel__image {
+	display: block;
 	height: 100%;
 	inset: 0;
 	object-fit: cover;
@@ -1574,6 +1577,7 @@ h6 {
 	border: 1px solid rgba(11, 127, 131, 0.14);
 	border-radius: 8px;
 	box-shadow: 0 24px 64px rgba(21, 53, 59, 0.12);
+	height: var(--fk-carousel-banner-height);
 	margin: 0 auto;
 	max-width: 1180px;
 	width: calc(100% - 48px);
@@ -1598,11 +1602,11 @@ h6 {
 }
 
 .fk-carousel--contained {
-	min-height: 520px;
+	min-height: 0;
 }
 
 .fk-carousel--contained .fk-carousel__slide {
-	min-height: 520px;
+	height: var(--fk-carousel-banner-height);
 }
 
 .fk-carousel--contained .fk-carousel__content {
@@ -1645,22 +1649,28 @@ h6 {
 .fk-carousel--split {
 	background: #fff;
 	color: var(--fk-ink);
-	min-height: 520px;
+	min-height: 0;
 }
 
+.fk-carousel--split .fk-carousel__slides,
 .fk-carousel--split .fk-carousel__slide {
-	min-height: 520px;
+	height: var(--fk-carousel-banner-height);
 }
 
 .fk-carousel--split .fk-carousel__slide {
 	grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+	overflow: hidden;
 }
 
 .fk-carousel--split .fk-carousel__image {
+	align-self: stretch;
 	grid-column: 2;
-	height: 100%;
-	min-height: 520px;
+	height: var(--fk-carousel-banner-height);
+	max-height: var(--fk-carousel-banner-height);
+	min-height: 0;
+	min-width: 0;
 	position: relative;
+	justify-self: stretch;
 }
 
 .fk-carousel--split .fk-carousel__shade {
@@ -1725,6 +1735,20 @@ h6 {
 		width: calc(100% - 32px);
 	}
 
+	.fk-carousel--contained {
+		height: 560px;
+	}
+
+	.fk-carousel--contained .fk-carousel__slide {
+		height: 560px;
+	}
+
+	.fk-carousel--split,
+	.fk-carousel--split .fk-carousel__slides,
+	.fk-carousel--split .fk-carousel__slide {
+		height: auto;
+	}
+
 	.fk-carousel--split .fk-carousel__slide {
 		grid-template-columns: 1fr;
 	}
@@ -1732,6 +1756,8 @@ h6 {
 	.fk-carousel--split .fk-carousel__image {
 		grid-column: 1;
 		grid-row: 2;
+		height: 330px;
+		max-height: 330px;
 		min-height: 330px;
 	}
 
