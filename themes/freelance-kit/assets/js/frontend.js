@@ -281,6 +281,94 @@
 		});
 	});
 
+	document.querySelectorAll('[data-fk-switcher]').forEach((switcher) => {
+		const buttons = Array.from(switcher.querySelectorAll('[data-fk-switch-target]'));
+		const panels = Array.from(switcher.querySelectorAll('[data-fk-switch-panel]'));
+		const nextButtons = Array.from(switcher.querySelectorAll('[data-fk-switch-next]'));
+		const prevButtons = Array.from(switcher.querySelectorAll('[data-fk-switch-prev]'));
+		const targets = panels.map((panel) => panel.getAttribute('data-fk-switch-panel') || '').filter(Boolean);
+		const interval = Number.parseInt(switcher.getAttribute('data-fk-switcher-interval') || '0', 10);
+		const canAutoRotate = interval > 0 && targets.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let activeTarget = targets[0] || '';
+		let timer = 0;
+
+		if (!buttons.length || !panels.length || !targets.length) {
+			return;
+		}
+
+		const activate = (target) => {
+			if (!targets.includes(target)) {
+				return;
+			}
+
+			activeTarget = target;
+
+			buttons.forEach((button) => {
+				const isActive = button.getAttribute('data-fk-switch-target') === target;
+				button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+			});
+
+			panels.forEach((panel) => {
+				panel.hidden = panel.getAttribute('data-fk-switch-panel') !== target;
+			});
+		};
+
+		const getNextTarget = (direction = 1) => {
+			const currentIndex = Math.max(0, targets.indexOf(activeTarget));
+			return targets[(currentIndex + direction + targets.length) % targets.length];
+		};
+
+		const stop = () => {
+			if (timer) {
+				window.clearInterval(timer);
+				timer = 0;
+			}
+		};
+
+		const start = () => {
+			if (!canAutoRotate || timer) {
+				return;
+			}
+
+			timer = window.setInterval(() => {
+				activate(getNextTarget(1));
+			}, interval);
+		};
+
+		const restart = () => {
+			stop();
+			start();
+		};
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				activate(button.getAttribute('data-fk-switch-target') || '');
+				restart();
+			});
+		});
+
+		nextButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				activate(getNextTarget(1));
+				restart();
+			});
+		});
+
+		prevButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				activate(getNextTarget(-1));
+				restart();
+			});
+		});
+
+		switcher.addEventListener('mouseenter', stop);
+		switcher.addEventListener('mouseleave', start);
+		switcher.addEventListener('focusin', stop);
+		switcher.addEventListener('focusout', start);
+
+		start();
+	});
+
 	document.addEventListener('click', (event) => {
 		document.querySelectorAll('[data-fk-custom-select][open]').forEach((select) => {
 			if (!select.contains(event.target)) {

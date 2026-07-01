@@ -51,3 +51,7 @@ Recommended home sections:
 ## Medical Clinic Starter Recipe
 
 See `docs/medical-kit.md` for the first healthcare vertical. It is designed to cover dentistry, diagnostics, private clinics, cosmetic medicine, and specialist practices from one reusable block-theme base.
+
+## Reusable Screens
+
+- `switch-cards`: three reusable medical carousel variants for promotions, hero offers, and treatment-program highlights. The pattern includes image-led slides, dot navigation, hover/focus arrows, autoplay, and lightweight vanilla JavaScript through `data-fk-switcher` without a carousel dependency.

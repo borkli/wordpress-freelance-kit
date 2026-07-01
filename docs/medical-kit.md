@@ -77,6 +77,7 @@ The demo currently uses `#0B7F83` as the primary color.
 - `medical-ru-contact-faq`.
 - `medical-ru-doctors-directory`.
 - `medical-ru-prices-directory`.
+- `switch-cards`: three reusable medical carousel variants with local demo photos, dot navigation, hover/focus arrows, and autoplay.
 
 ## Russian-Market Signals
 

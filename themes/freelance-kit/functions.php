@@ -119,6 +119,7 @@ add_action(
 		freelance_kit_register_pattern_file( 'medical-ru-contact-faq', 'Medical RU Contact FAQ' );
 		freelance_kit_register_pattern_file( 'medical-ru-doctors-directory', 'Medical RU Doctors Directory' );
 		freelance_kit_register_pattern_file( 'medical-ru-prices-directory', 'Medical RU Prices Directory' );
+		freelance_kit_register_pattern_file( 'switch-cards', 'Switchable Cards' );
 		freelance_kit_register_pattern_file( 'medical-hero', 'Medical Hero' );
 		freelance_kit_register_pattern_file( 'medical-trust-bar', 'Medical Trust Bar' );
 		freelance_kit_register_pattern_file( 'medical-services', 'Medical Services' );
