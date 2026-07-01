@@ -1466,7 +1466,7 @@ h6 {
 .fk-carousel__arrows {
 	align-items: center;
 	display: flex;
-	inset: 50% 34px auto;
+	inset: 50% 28px auto;
 	justify-content: space-between;
 	opacity: 0;
 	pointer-events: none;
@@ -1483,80 +1483,66 @@ h6 {
 
 .fk-carousel__arrow {
 	align-items: center;
-	backdrop-filter: blur(16px);
-	background: rgba(255, 255, 255, 0.16);
-	border: 1px solid rgba(255, 255, 255, 0.34);
+	background: transparent;
+	border: 0;
 	border-radius: 8px;
-	box-shadow: 0 18px 40px rgba(7, 35, 39, 0.22);
-	color: #fff;
+	box-shadow: none;
+	color: rgba(255, 255, 255, 0.82);
 	cursor: pointer;
 	display: inline-flex;
-	height: 46px;
+	height: 92px;
 	justify-content: center;
-	overflow: hidden;
 	padding: 0;
 	pointer-events: auto;
 	position: relative;
-	transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
-	width: 74px;
-}
-
-.fk-carousel__arrow::before {
-	background: var(--fk-accent);
-	content: "";
-	inset: 0 auto 0 0;
-	position: absolute;
-	transform: scaleY(0);
-	transform-origin: center;
-	transition: transform 180ms ease;
-	width: 4px;
-}
-
-.fk-carousel__arrow--next::before {
-	left: auto;
-	right: 0;
+	transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
+	width: 58px;
 }
 
 .fk-carousel__arrow:hover {
-	background: rgba(255, 255, 255, 0.92);
-	border-color: rgba(255, 255, 255, 0.78);
-	color: var(--fk-brand);
-	transform: translateY(-1px);
+	color: #fff;
 }
 
-.fk-carousel__arrow:hover::before {
-	transform: scaleY(1);
+.fk-carousel__arrow--prev:hover {
+	transform: translateX(-2px);
+}
+
+.fk-carousel__arrow--next:hover {
+	transform: translateX(2px);
+}
+
+.fk-carousel__arrow:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
 }
 
 .fk-carousel__arrow svg {
 	fill: none;
-	height: 18px;
+	filter: drop-shadow(0 10px 18px rgba(7, 35, 39, 0.32));
+	height: 42px;
 	stroke: currentColor;
 	stroke-linecap: round;
 	stroke-linejoin: round;
-	stroke-width: 2.4;
-	width: 42px;
+	stroke-width: 3.2;
+	width: 28px;
 }
 
 .fk-carousel--contained .fk-carousel__arrows,
 .fk-carousel--split .fk-carousel__arrows {
-	left: -34px;
-	right: -34px;
+	left: -70px;
+	right: -70px;
 }
 
 .fk-carousel--contained .fk-carousel__arrow,
 .fk-carousel--split .fk-carousel__arrow {
-	background: rgba(255, 255, 255, 0.92);
-	border-color: rgba(11, 127, 131, 0.18);
-	box-shadow: 0 18px 40px rgba(21, 53, 59, 0.14);
-	color: var(--fk-brand);
+	color: rgba(11, 127, 131, 0.72);
+	height: 96px;
+	width: 54px;
 }
 
 .fk-carousel--contained .fk-carousel__arrow:hover,
 .fk-carousel--split .fk-carousel__arrow:hover {
-	background: var(--fk-brand);
-	border-color: var(--fk-brand);
-	color: #fff;
+	color: var(--fk-brand);
 }
 
 @media (hover: none) {
@@ -1591,6 +1577,24 @@ h6 {
 	margin: 0 auto;
 	max-width: 1180px;
 	width: calc(100% - 48px);
+}
+
+@media (max-width: 1320px) and (min-width: 981px) {
+	.fk-carousel--contained,
+	.fk-carousel--split {
+		width: calc(100% - 136px);
+	}
+
+	.fk-carousel--contained .fk-carousel__arrows,
+	.fk-carousel--split .fk-carousel__arrows {
+		left: -58px;
+		right: -58px;
+	}
+
+	.fk-carousel--contained .fk-carousel__arrow,
+	.fk-carousel--split .fk-carousel__arrow {
+		width: 46px;
+	}
 }
 
 .fk-carousel--contained {

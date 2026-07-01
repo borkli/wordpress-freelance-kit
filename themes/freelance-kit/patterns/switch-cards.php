@@ -106,15 +106,13 @@ $variants = array(
 
 					<div class="fk-carousel__arrows" aria-label="Управление слайдером">
 						<button class="fk-carousel__arrow fk-carousel__arrow--prev" type="button" data-fk-switch-prev aria-label="Предыдущий слайд">
-							<svg viewBox="0 0 42 18" aria-hidden="true" focusable="false">
-								<path d="M11.4 1.1 3.5 9l7.9 7.9" />
-								<path d="M4.2 9h34.3" />
+							<svg viewBox="0 0 28 42" aria-hidden="true" focusable="false">
+								<path d="M20.5 6.5 7 21l13.5 14.5" />
 							</svg>
 						</button>
 						<button class="fk-carousel__arrow fk-carousel__arrow--next" type="button" data-fk-switch-next aria-label="Следующий слайд">
-							<svg viewBox="0 0 42 18" aria-hidden="true" focusable="false">
-								<path d="M30.6 1.1 38.5 9l-7.9 7.9" />
-								<path d="M37.8 9H3.5" />
+							<svg viewBox="0 0 28 42" aria-hidden="true" focusable="false">
+								<path d="M7.5 6.5 21 21 7.5 35.5" />
 							</svg>
 						</button>
 					</div>
