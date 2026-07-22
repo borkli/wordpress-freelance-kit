@@ -1,5 +1,6 @@
 local/
 .codex/
+output/
 .DS_Store
 *.log
 node_modules/
@@ -9,4 +10,3 @@ coverage/
 .env
 .env.*
 !.env.example
-

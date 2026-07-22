@@ -1,53 +1,72 @@
-# WordPress Freelance Kit
+# WordPress Kit
 
-Reusable WordPress block-theme starter for fast small-business websites.
+A reusable WordPress block-theme kit for building polished small-business websites. The project is designed as a portfolio and production starter: shared section patterns, Full Site Editing templates, style tokens, and local development tooling live in one place.
 
 ## Purpose
 
-This repository is intended to hold reusable theme source, block patterns, style variations, setup scripts, and documentation for freelance website projects. WordPress core is used only as a local runtime and is not tracked in Git.
+WordPress Kit is not a client website and not a static HTML prototype. It is a WordPress-native toolkit for assembling demo pages and adapting them into real projects:
+
+- reusable homepage and landing-page sections;
+- offer carousels, service grids, proof blocks, CTA sections, and page recipes;
+- industry-oriented template packs;
+- style tokens for typography, color, spacing, surfaces, and buttons;
+- a local WordPress runtime for visual QA and editor checks.
+
+The repository is public as a portfolio artifact. It intentionally contains source code, demo copy, and placeholder assets only. Real client content, credentials, production data, and private configuration must stay out of the repository.
+
+## Repository Layout
+
+```text
+themes/wordpress-kit/   WordPress block theme source
+docs/                   Architecture and kit planning notes
+scripts/                Local development helpers
+local/                  Ignored local WordPress runtime
+.codex/                 Ignored local agent notes
+```
+
+The theme source, text domain, asset handles, and pattern namespace use `wordpress-kit`. The public theme name is `WordPress Kit`.
 
 ## Local Runtime
 
-- WordPress core: `local/wordpress`
-- Theme source: `themes/freelance-kit`
-- Local URL: `http://localhost:8082`
-- Local database: `wp_freelance_kit_local`
-- Local MySQL user: `root` with no password, created by Homebrew for local development
-- PHP runtime used for WordPress work: `/opt/homebrew/opt/php@8.3/bin/php`
-- Local development plugin: `Create Block Theme`
-
-## Commands
+The clean local demo contour runs from `local/wordpress-kit` and uses the theme source from `themes/wordpress-kit`.
 
 ```bash
-./scripts/start-local-wp.sh
+./scripts/start-wordpress-kit.sh
 ```
 
 Open:
 
-- Site: `http://localhost:8082`
-- Admin: `http://localhost:8082/wp-admin`
+- Site: `http://localhost:8084`
+- WordPress admin: `http://localhost:8084/wp-admin`
 
-Local admin account:
+Local credentials are intentionally not documented in this public repository. Create or reset a local administrator with WP-CLI when needed:
 
-- Username: `admin`
-- Password: `local-admin-12345`
-
-These credentials are for the local development contour only.
-
-## Repository Shape
-
-```text
-themes/freelance-kit/   Custom block theme source
-docs/                   Product and implementation documentation
-scripts/                Local development helpers
-local/                  Untracked WordPress runtime
-.codex/                 Untracked agent project memory
+```bash
+wp --path=local/wordpress-kit user create USERNAME EMAIL --role=administrator --prompt=user_pass
 ```
 
-## Kit Direction
+## Development Notes
 
-Each business vertical should be represented by a page recipe, reusable block patterns, copy/content placeholders, and optional style variations. The first vertical target is a dental clinic website.
+- Keep WordPress core, uploads, local databases, and generated runtime files untracked.
+- Make durable theme changes in `themes/wordpress-kit`.
+- Use WordPress block markup and `theme.json` before adding custom JavaScript.
+- Treat public-facing text and demo assets as portfolio material: no real client data, private prices, staff names, domains, or credentials.
+- Verify visible changes in the local WordPress runtime and the Site Editor when relevant.
 
-## Current Vertical
+## Current Demo Surface
 
-The first implemented vertical is a medical clinic toolkit. See `docs/medical-kit.md`.
+The current home page demonstrates a general business website kit:
+
+- a portfolio-ready hero section;
+- three carousel-style offer sections;
+- a compact services/proof/lead-flow grid;
+- a blue/cyan visual system with light glass surfaces.
+
+Additional vertical packs can be added as separate page recipes without turning this repository into a one-off client site.
+
+## Theme Identity
+
+- Public theme name: `WordPress Kit`
+- Author: `Ilia Borisov`
+- Author link: `https://t.me/bork_li`
+- Current theme version: `0.2.0`
